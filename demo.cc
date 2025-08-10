@@ -13,14 +13,29 @@ using namespace std;
 LexicalAnalyzer lexer;
 
 unordered_map<string, int> memmapping; // map IDs to memory location
+int mem[1000];
+int next_available = 0;
+std::vector<int> inputs;
+int next_input = 0;
+InstructionNode *head = nullptr; // First instruction
+InstructionNode *tail = nullptr; // Last instruction
 
-int nextMem = 0;
-int nextInput = 0; //tracks the next value to be used in input
-vector<int> inputList;
-
-struct InstructionNode *parse_generate_intermediate_representation()
+void append_instruction(InstructionNode *node)
 {
+        node->next = nullptr; // Always terminate the list
+        if (!head)
+        {
+                head = node;
+                tail = node;
+        }
+        else
+        {
+                tail->next = node;
+                tail = node;
+        }
 }
+
+
 
 void parse_body();
 
@@ -41,26 +56,36 @@ void expect(TokenType ttype)
         }
 }
 
-void parseId(string flag)
+// flag i means give index in MEM for var
+// flag d means variable declaration
+int parseId(string flag)
+
 {
         Token t = lexer.peek(1); // grab the ID
+        int result = -1;
 
         if (flag == "d")
         {
                 if (memmapping.find(t.lexeme) == memmapping.end())
                 {
-                        memmapping[t.lexeme] = nextMem;
+                        memmapping[t.lexeme] = next_available;
 
-                        nextMem++;
+                        next_available++;
                 }
         }
 
-        else if(flag == "i"){
-                mem[memmapping[t.lexeme]] = inputList[nextInput];
-                nextInput++;
+        else if (flag == "i")
+        {
+
+                if (memmapping.find(t.lexeme) != memmapping.end())
+                {
+                        result = memmapping[t.lexeme];
+                }
         }
 
         expect(ID);
+
+        return result;
 }
 
 void parse_idList(string flag)
@@ -71,16 +96,39 @@ void parse_idList(string flag)
                 expect(COMMA);
                 parse_idList(flag);
         }
-
 }
 
-void parseNum(string flag)
-{       
-        if(flag == "i"){
-                Token t = lexer.peek(1); //grab the NUM
-                inputList.push_back(stoi(t.lexeme));
+// flag l means final list of input nums
+// flag i means needs spot in MEM
+int parseNum(string flag)
+{
+        int index = -1;
+        if (flag == "l")
+        {
+                Token t = lexer.peek(1); // grab the NUM
+                inputs.push_back(stoi(t.lexeme));
         }
+
+        else if (flag == "i")
+        {
+
+                Token t = lexer.peek(1);
+                if (memmapping.find(t.lexeme) == memmapping.end())
+                {
+                        memmapping[t.lexeme] = next_available;
+                        mem[next_available] = stoi(t.lexeme);
+                        index = next_available;
+                        next_available++;
+                }
+
+                else
+                {
+                        index = memmapping[t.lexeme];
+                }
+        }
+
         expect(NUM);
+        return index;
 }
 
 void parse_num_list(string flag)
@@ -108,37 +156,47 @@ void parse_var_section()
         expect(SEMICOLON);
 }
 
-void parse_primary()
+// returns index of whatever primary was parsed
+int parse_primary()
 {
+        int i = -1;
         if (lexer.peek(1).token_type == ID)
         {
-                parseId("");
+                i = parseId("i");
         }
         else
         {
-                expect(NUM);
+                i = parseNum("i");
         }
+
+        return i;
 }
 
-void parse_op()
+ArithmeticOperatorType parse_op()
 {
         Token t = lexer.peek(1);
         switch (t.token_type)
         {
         case PLUS:
                 expect(PLUS);
+                return OPERATOR_PLUS;
                 break;
         case MINUS:
                 expect(MINUS);
+                return OPERATOR_MINUS;
                 break;
         case MULT:
                 expect(MULT);
+                return OPERATOR_MULT;
                 break;
         case DIV:
                 expect(DIV);
+                return OPERATOR_DIV;
                 break;
         default:
                 syntax_error();
+                return OPERATOR_NONE;
+                break;
         }
 }
 
@@ -161,8 +219,10 @@ void parse_relop()
         }
 }
 
+// flag a means assignment expression (rhs)
 void parse_expr()
 {
+
         parse_primary();
         parse_op();
         parse_primary();
@@ -201,31 +261,56 @@ void parse_case_list()
 
 void parse_assign_stmt()
 {
-        parseId("a");
+        InstructionNode *assignNode = new InstructionNode;
+        assignNode->type = ASSIGN;
+
+        int i = parseId("i");
+
+        assignNode->assign_inst.left_hand_side_index = i;
         expect(EQUAL);
         if (isPrimary(lexer.peek(1)) && isOp(lexer.peek(2)))
         {
-                parse_expr();
+                int op1 = parse_primary();
+                ArithmeticOperatorType op = parse_op();
+                int op2 = parse_primary();
+
+                assignNode->assign_inst.op = op;
+                assignNode->assign_inst.operand1_index=op1;
+                assignNode->assign_inst.operand2_index=op2;
         }
         else
         {
-                parse_primary();
+                int op1 = parse_primary();
+                assignNode->assign_inst.op = OPERATOR_NONE;
+                assignNode->assign_inst.operand1_index = op1;
         }
         expect(SEMICOLON);
+        append_instruction(assignNode);
 }
 
 void parse_output_stmt()
 {
         expect(OUTPUT);
-        expect(ID);
+        int index = parseId("i");
         expect(SEMICOLON);
+
+        InstructionNode *node = new InstructionNode;
+        node->type = OUT;
+        node->output_inst.var_index = index;
+        append_instruction(node);
 }
 
 void parse_input_stmt()
 {
+
         expect(INPUT);
-        parseId("i");
+        int index = parseId("i");
         expect(SEMICOLON);
+
+        InstructionNode *node = new InstructionNode;
+        node->type = IN;
+        node->input_inst.var_index = index;
+        append_instruction(node);
 }
 
 void parse_while_stmt()
@@ -321,7 +406,7 @@ void parse_body()
 
 void parse_inputs()
 {
-        parse_num_list("i");
+        parse_num_list("l");
 }
 
 void parse_program()
@@ -333,25 +418,46 @@ void parse_program()
         cout << "PARSING COMPLETE" << endl;
 }
 
-int main(int argc, char const *argv[])
+// int main(int argc, char const *argv[])
+// {
+//         parse_program();
+
+//         // --- TEST PRINT LOOP ---
+//         cout << "\n--- Debug: Memory Mapping ---\n";
+//         for (const auto &entry : memmapping)
+//         {
+//                 cout << "Variable: " << entry.first << " -> Index:" << entry.second << "\n";
+//         }
+
+//         cout << "\n--- Debug: Inputs Collected ---\n";
+//         for (size_t i = 0; i < inputs.size(); ++i)
+//         {
+//                 cout << "Input[" << i << "]: " << inputs[i] << "\n";
+//         }
+
+//         InstructionNode *current = head;
+//         while (current != nullptr)
+//         {
+//                 // Example: print the instruction type (assuming there's a 'type' field)
+//                 std::cout << "Instruction type: " << current->type << std::endl;
+
+//                 // If you want, print more fields depending on the instruction type
+//                 // e.g., for input instructions:
+//                 // if (current->type == INPUT) {
+//                 //     std::cout << "Input var index: " << current->input_inst.var_index << std::endl;
+//                 // }
+
+//                 current = current->next;
+//         }
+
+//         // ------------------------
+
+//         return 0;
+// }
+
+
+struct InstructionNode *parse_generate_intermediate_representation()
 {
         parse_program();
-
-
-    // --- TEST PRINT LOOP ---
-    cout << "\n--- Debug: Memory Mapping ---\n";
-    for (const auto &entry : memmapping)
-    {
-        cout << "Variable: " << entry.first << " -> Index: " << entry.second << "\n";
-    }
-
-    cout << "\n--- Debug: Inputs Collected ---\n";
-    for (size_t i = 0; i < inputList.size(); ++i)
-    {
-        cout << "Input[" << i << "]: " << inputList[i] << "\n";
-    }
-    // ------------------------
-
-    return 0;
-
+        return head;
 }

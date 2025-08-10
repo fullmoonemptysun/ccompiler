@@ -3,7 +3,7 @@ CXX = g++
 CXXFLAGS = -Wall -Wextra -std=c++17 -g
 
 # Source and object files
-SRCS = demo.cc lexer.cc inputbuf.cc
+SRCS = demo.cc lexer.cc inputbuf.cc compiler.cc
 OBJS = $(SRCS:.cc=.o)
 
 # Output binary name

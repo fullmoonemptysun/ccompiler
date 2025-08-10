@@ -17,8 +17,8 @@ i, j;
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: j -> Index: 1
-< Variable: i -> Index: 0
+< Variable: j -> Value: 0
+< Variable: i -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 1
@@ -53,8 +53,8 @@ output b ;
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 9
@@ -93,10 +93,10 @@ input c ;
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: c -> Index: 2
-< Variable: b -> Index: 1
-< Variable: d -> Index: 3
-< Variable: a -> Index: 0
+< Variable: c -> Value: 0
+< Variable: b -> Value: 0
+< Variable: d -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 14
@@ -152,10 +152,10 @@ output d;
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: c -> Index: 2
-< Variable: b -> Index: 1
-< Variable: d -> Index: 3
-< Variable: a -> Index: 0
+< Variable: c -> Value: 0
+< Variable: b -> Value: 0
+< Variable: d -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 9
@@ -188,8 +188,8 @@ output b ;
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 2
@@ -221,8 +221,8 @@ output b;
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 11
@@ -256,8 +256,8 @@ output b;
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 2
@@ -291,8 +291,8 @@ IF  a <> b
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 7
@@ -326,8 +326,8 @@ IF  a > b
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 6
@@ -362,8 +362,8 @@ output a;
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 2
@@ -414,8 +414,8 @@ IF a > b
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 2
@@ -467,8 +467,8 @@ IF  a > b
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 1
@@ -519,8 +519,8 @@ input a;
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 32
@@ -583,10 +583,10 @@ output a;
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: c -> Index: 2
-< Variable: b -> Index: 1
-< Variable: d -> Index: 3
-< Variable: a -> Index: 0
+< Variable: c -> Value: 0
+< Variable: b -> Value: 0
+< Variable: d -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 6
@@ -621,8 +621,8 @@ IF  b > a
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 11
@@ -659,8 +659,8 @@ IF  b > a
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 900293
@@ -692,8 +692,8 @@ IF b > a {
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 2
@@ -746,8 +746,8 @@ output b;
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 34
@@ -800,8 +800,8 @@ output b;
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 13
@@ -859,8 +859,8 @@ IF a > b {
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 1
@@ -936,10 +936,10 @@ IF a > b {
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: c -> Index: 2
-< Variable: b -> Index: 1
-< Variable: d -> Index: 3
-< Variable: a -> Index: 0
+< Variable: c -> Value: 0
+< Variable: b -> Value: 0
+< Variable: d -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 4
@@ -1030,10 +1030,10 @@ IF a > b {
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: c -> Index: 2
-< Variable: b -> Index: 1
-< Variable: d -> Index: 3
-< Variable: a -> Index: 0
+< Variable: c -> Value: 0
+< Variable: b -> Value: 0
+< Variable: d -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 4
@@ -1127,10 +1127,10 @@ IF a > b {
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: c -> Index: 2
-< Variable: b -> Index: 1
-< Variable: d -> Index: 3
-< Variable: a -> Index: 0
+< Variable: c -> Value: 0
+< Variable: b -> Value: 0
+< Variable: d -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 28
@@ -1163,7 +1163,7 @@ WHILE  a > 0 {
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: a -> Index: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 10
@@ -1193,7 +1193,7 @@ WHILE a > 0 {
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: a -> Index: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 2
@@ -1229,10 +1229,10 @@ WHILE i < 10 {
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: i -> Index: 3
-< Variable: c -> Index: 2
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: i -> Value: 0
+< Variable: c -> Value: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 3
@@ -1281,11 +1281,11 @@ WHILE i > 0 {
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: r -> Index: 4
-< Variable: i -> Index: 3
-< Variable: c -> Index: 2
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: r -> Value: 0
+< Variable: i -> Value: 0
+< Variable: c -> Value: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 12345678
@@ -1331,10 +1331,10 @@ output a;
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: i -> Index: 3
-< Variable: c -> Index: 2
-< Variable: b -> Index: 1
-< Variable: a -> Index: 0
+< Variable: i -> Value: 0
+< Variable: c -> Value: 0
+< Variable: b -> Value: 0
+< Variable: a -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 2
@@ -1374,9 +1374,9 @@ WHILE i > 0 {
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: k -> Index: 2
-< Variable: i -> Index: 1
-< Variable: j -> Index: 0
+< Variable: k -> Value: 0
+< Variable: i -> Value: 0
+< Variable: j -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 2
@@ -1416,9 +1416,9 @@ WHILE i > 0 {
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: k -> Index: 2
-< Variable: i -> Index: 1
-< Variable: j -> Index: 0
+< Variable: k -> Value: 0
+< Variable: i -> Value: 0
+< Variable: j -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 1
@@ -1465,9 +1465,9 @@ output j;
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: k -> Index: 2
-< Variable: i -> Index: 1
-< Variable: j -> Index: 0
+< Variable: k -> Value: 0
+< Variable: i -> Value: 0
+< Variable: j -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 4
@@ -1519,10 +1519,10 @@ output j;
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: k -> Index: 3
-< Variable: minusfour -> Index: 2
-< Variable: i -> Index: 1
-< Variable: j -> Index: 0
+< Variable: k -> Value: 0
+< Variable: minusfour -> Value: 0
+< Variable: i -> Value: 0
+< Variable: j -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 9
@@ -1584,10 +1584,10 @@ output j;
 < PARSING COMPLETE
 < 
 < --- Debug: Memory Mapping ---
-< Variable: k -> Index: 3
-< Variable: minusfour -> Index: 2
-< Variable: i -> Index: 1
-< Variable: j -> Index: 0
+< Variable: k -> Value: 0
+< Variable: minusfour -> Value: 0
+< Variable: i -> Value: 0
+< Variable: j -> Value: 0
 < 
 < --- Debug: Inputs Collected ---
 < Input[0]: 4
