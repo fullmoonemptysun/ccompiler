@@ -200,22 +200,24 @@ ArithmeticOperatorType parse_op()
         }
 }
 
-void parse_relop()
+ConditionalOperatorType parse_relop()
 {
         Token t = lexer.peek(1);
         switch (t.token_type)
         {
         case GREATER:
                 expect(GREATER);
-                break;
+                return CONDITION_GREATER;
+                
         case LESS:
                 expect(LESS);
-                break;
+                return CONDITION_LESS;
         case NOTEQUAL:
                 expect(NOTEQUAL);
-                break;
+                return CONDITION_NOTEQUAL;
         default:
                 syntax_error();
+                return CONDITION_GREATER;
         }
 }
 
@@ -321,10 +323,26 @@ void parse_while_stmt()
 }
 
 void parse_if_stmt()
-{
+{       
+        InstructionNode* ifNode = new InstructionNode;
+        ifNode->type = CJMP;
+        InstructionNode * falseNode = new InstructionNode;
+        falseNode->type = NOOP;
+        falseNode->next = nullptr;
         expect(IF);
-        parse_condition();
+        //parse_condition();
+        int op1 = parse_primary();
+        ConditionalOperatorType op = parse_relop();
+        int op2 = parse_primary();
+
+        ifNode->cjmp_inst.condition_op = op;
+        ifNode->cjmp_inst.operand1_index = op1;
+        ifNode->cjmp_inst.operand2_index = op2;
+        ifNode->cjmp_inst.target = falseNode;
+        append_instruction(ifNode);
         parse_body();
+        append_instruction(falseNode);
+        
 }
 
 void parse_switch_stmt()
@@ -415,7 +433,7 @@ void parse_program()
         parse_body();
         parse_inputs();
 
-        cout << "PARSING COMPLETE" << endl;
+        // cout << "PARSING COMPLETE" << endl;
 }
 
 // int main(int argc, char const *argv[])
