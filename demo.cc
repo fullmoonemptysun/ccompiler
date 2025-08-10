@@ -329,5 +329,22 @@ void parse_program()
 int main(int argc, char const *argv[])
 {
         parse_program();
-        return 0;
+
+
+    // --- TEST PRINT LOOP ---
+    cout << "\n--- Debug: Memory Mapping ---\n";
+    for (const auto &entry : memmapping)
+    {
+        cout << "Variable: " << entry.first << " -> Index: " << entry.second << "\n";
+    }
+
+    cout << "\n--- Debug: Inputs Collected ---\n";
+    for (size_t i = 0; i < inputList.size(); ++i)
+    {
+        cout << "Input[" << i << "]: " << inputList[i] << "\n";
+    }
+    // ------------------------
+
+    return 0;
+
 }
