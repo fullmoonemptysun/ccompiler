@@ -15,6 +15,7 @@ LexicalAnalyzer lexer;
 unordered_map<string, int> memmapping; // map IDs to memory location
 
 int nextMem = 0;
+int nextInput = 0; //tracks the next value to be used in input
 vector<int> inputList;
 
 struct InstructionNode *parse_generate_intermediate_representation()
@@ -42,16 +43,21 @@ void expect(TokenType ttype)
 
 void parseId(string flag)
 {
+        Token t = lexer.peek(1); // grab the ID
 
         if (flag == "d")
         {
-                Token t = lexer.peek(1); // grab the ID
                 if (memmapping.find(t.lexeme) == memmapping.end())
                 {
                         memmapping[t.lexeme] = nextMem;
 
                         nextMem++;
                 }
+        }
+
+        else if(flag == "i"){
+                mem[memmapping[t.lexeme]] = inputList[nextInput];
+                nextInput++;
         }
 
         expect(ID);
@@ -65,6 +71,7 @@ void parse_idList(string flag)
                 expect(COMMA);
                 parse_idList(flag);
         }
+
 }
 
 void parseNum(string flag)
@@ -217,7 +224,7 @@ void parse_output_stmt()
 void parse_input_stmt()
 {
         expect(INPUT);
-        expect(ID);
+        parseId("i");
         expect(SEMICOLON);
 }
 
