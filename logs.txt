@@ -1,0 +1,131 @@
+[DEBUG] parse_generate_intermediate_representation called
+[DEBUG] parse_var_section called
+[DEBUG] parse_idList: flag=d
+[DEBUG] parseId: peeked token: a flag=d
+[DEBUG] parseId: Declaring new variable 'a' at mem index 0
+[DEBUG] expect: expecting token 29, got token 29 (a)
+[DEBUG] expect: expecting token 17, got token 17 ()
+[DEBUG] parse_idList: flag=d
+[DEBUG] parseId: peeked token: b flag=d
+[DEBUG] parseId: Declaring new variable 'b' at mem index 1
+[DEBUG] expect: expecting token 29, got token 29 (b)
+[DEBUG] expect: expecting token 18, got token 18 ()
+[DEBUG] parse_body called
+[DEBUG] expect: expecting token 23, got token 23 ()
+[DEBUG] parse_stmt_list called
+[DEBUG] parse_stmt: token_type = 29
+[DEBUG] parse_assign_stmt called
+[DEBUG] parseId: peeked token: b flag=i
+[DEBUG] parseId: Found variable 'b' at mem index 1
+[DEBUG] expect: expecting token 29, got token 29 (b)
+[DEBUG] expect: expecting token 15, got token 15 ()
+[DEBUG] parse_primary called
+[DEBUG] parseNum: flag=i
+[DEBUG] parseNum: Stored new number '99' at mem index 2
+[DEBUG] expect: expecting token 28, got token 28 (99)
+[DEBUG] parse_primary returning index 2
+[DEBUG] expect: expecting token 18, got token 18 ()
+[DEBUG] parse_stmt_list called
+[DEBUG] parse_stmt: token_type = 8
+[DEBUG] parse_input_stmt called
+[DEBUG] expect: expecting token 8, got token 8 (input)
+[DEBUG] parseId: peeked token: a flag=i
+[DEBUG] parseId: Found variable 'a' at mem index 0
+[DEBUG] expect: expecting token 29, got token 29 (a)
+[DEBUG] expect: expecting token 18, got token 18 ()
+[DEBUG] parse_stmt_list called
+[DEBUG] parse_stmt: token_type = 5
+[DEBUG] parse_switch_stmt started
+[DEBUG] parse_switch_stmt: zeroIndex assigned 3
+[DEBUG] parse_switch_stmt: mem[3] set to 0
+[DEBUG] expect: expecting token 5, got token 5 (SWITCH)
+[DEBUG] parseId: peeked token: a flag=i
+[DEBUG] parseId: Found variable 'a' at mem index 0
+[DEBUG] expect: expecting token 29, got token 29 (a)
+[DEBUG] parse_switch_stmt: switch expression index 0 mem value 0
+[DEBUG] expect: expecting token 23, got token 23 ()
+[DEBUG] parse_case_list called
+[DEBUG] parse_case called
+[DEBUG] expect: expecting token 6, got token 6 (CASE)
+[DEBUG] parseNum: flag=i
+[DEBUG] parseNum: Stored new number '2' at mem index 4
+[DEBUG] expect: expecting token 28, got token 28 (2)
+[DEBUG] expect: expecting token 16, got token 16 ()
+[DEBUG] parse_body called
+[DEBUG] expect: expecting token 23, got token 23 ()
+[DEBUG] parse_stmt_list called
+[DEBUG] parse_stmt: token_type = 29
+[DEBUG] parse_assign_stmt called
+[DEBUG] parseId: peeked token: b flag=i
+[DEBUG] parseId: Found variable 'b' at mem index 1
+[DEBUG] expect: expecting token 29, got token 29 (b)
+[DEBUG] expect: expecting token 15, got token 15 ()
+[DEBUG] parse_primary called
+[DEBUG] parseNum: flag=i
+[DEBUG] parseNum: Found number '2' at mem index 4
+[DEBUG] expect: expecting token 28, got token 28 (2)
+[DEBUG] parse_primary returning index 4
+[DEBUG] expect: expecting token 18, got token 18 ()
+[DEBUG] expect: expecting token 24, got token 24 ()
+[DEBUG] parse_case_list called
+[DEBUG] parse_case called
+[DEBUG] expect: expecting token 6, got token 6 (CASE)
+[DEBUG] parseNum: flag=i
+[DEBUG] parseNum: Stored new number '1' at mem index 5
+[DEBUG] expect: expecting token 28, got token 28 (1)
+[DEBUG] expect: expecting token 16, got token 16 ()
+[DEBUG] parse_body called
+[DEBUG] expect: expecting token 23, got token 23 ()
+[DEBUG] parse_stmt_list called
+[DEBUG] parse_stmt: token_type = 29
+[DEBUG] parse_assign_stmt called
+[DEBUG] parseId: peeked token: b flag=i
+[DEBUG] parseId: Found variable 'b' at mem index 1
+[DEBUG] expect: expecting token 29, got token 29 (b)
+[DEBUG] expect: expecting token 15, got token 15 ()
+[DEBUG] parse_primary called
+[DEBUG] parseNum: flag=i
+[DEBUG] parseNum: Found number '1' at mem index 5
+[DEBUG] expect: expecting token 28, got token 28 (1)
+[DEBUG] parse_primary returning index 5
+[DEBUG] expect: expecting token 18, got token 18 ()
+[DEBUG] expect: expecting token 24, got token 24 ()
+[DEBUG] parse_case_list returning 1 cases
+[DEBUG] parse_case_list returning 2 cases
+[DEBUG] parse_switch_stmt: parsed 2 case blocks
+[DEBUG] parse_switch_stmt: entering case loop 0
+[DEBUG] parse_switch_stmt: calculated val = mem[switchOp1] - mem[caseBlk[i]->indexOp2] = 0 - 2 = -2
+[DEBUG] parse_switch_stmt: val -2 not found in memmapping, adding at index 6
+[DEBUG] parse_switch_stmt: creating CJMP instruction
+[DEBUG] parse_switch_stmt: traversing to end of case block 0
+[DEBUG] parse_switch_stmt: linking end of case block 0 to switchExit
+[DEBUG] parse_switch_stmt: linking previous CJMP to current CJMP
+[DEBUG] parse_switch_stmt: entering case loop 1
+[DEBUG] parse_switch_stmt: calculated val = mem[switchOp1] - mem[caseBlk[i]->indexOp2] = 0 - 1 = -1
+[DEBUG] parse_switch_stmt: val -1 not found in memmapping, adding at index 7
+[DEBUG] parse_switch_stmt: creating CJMP instruction
+[DEBUG] parse_switch_stmt: traversing to end of case block 1
+[DEBUG] parse_switch_stmt: linking end of case block 1 to switchExit
+[DEBUG] parse_switch_stmt: linking previous CJMP to current CJMP
+[DEBUG] parse_switch_stmt: no DEFAULT case found
+[DEBUG] parse_switch_stmt: linking last instruction to switchExit
+[DEBUG] expect: expecting token 24, got token 24 ()
+[DEBUG] parse_switch_stmt returning switch head
+[DEBUG] parse_stmt_list called
+[DEBUG] parse_stmt: token_type = 9
+[DEBUG] parse_output_stmt called
+[DEBUG] expect: expecting token 9, got token 9 (output)
+[DEBUG] parseId: peeked token: b flag=i
+[DEBUG] parseId: Found variable 'b' at mem index 1
+[DEBUG] expect: expecting token 29, got token 29 (b)
+[DEBUG] expect: expecting token 18, got token 18 ()
+[DEBUG] concat called
+[DEBUG] concat called
+[DEBUG] concat called
+[DEBUG] expect: expecting token 24, got token 24 ()
+[DEBUG] parse_inputs called
+[DEBUG] parse_num_list: flag=l
+[DEBUG] parseNum: flag=l
+[DEBUG] parseNum: pushing input number 1
+[DEBUG] expect: expecting token 28, got token 28 (1)
+99 
