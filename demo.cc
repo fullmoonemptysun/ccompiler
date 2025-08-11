@@ -261,6 +261,7 @@ void parse_case_list()
         }
 }
 
+//complete
 void parse_assign_stmt()
 {
         InstructionNode *assignNode = new InstructionNode;
@@ -290,6 +291,7 @@ void parse_assign_stmt()
         append_instruction(assignNode);
 }
 
+//complete
 void parse_output_stmt()
 {
         expect(OUTPUT);
@@ -302,6 +304,7 @@ void parse_output_stmt()
         append_instruction(node);
 }
 
+//complete
 void parse_input_stmt()
 {
 
@@ -315,13 +318,41 @@ void parse_input_stmt()
         append_instruction(node);
 }
 
+
+//complete
 void parse_while_stmt()
 {
+
+        InstructionNode* whileNode = new InstructionNode;
+        whileNode->type = CJMP;
+        InstructionNode* falseNode = new InstructionNode;
+        InstructionNode* loopNode = new InstructionNode;
+        // InstructionNode* trueNode = new InstructionNode;
+        // trueNode -> type = NOOP;
+        falseNode->type = NOOP;
+        loopNode->type = JMP;
+        loopNode->jmp_inst.target = whileNode;
+
+
         expect(WHILE);
-        parse_condition();
+
+        //parse_condition();
+        int op1 = parse_primary();
+        ConditionalOperatorType op = parse_relop();
+        int op2 = parse_primary();
+
+        whileNode->cjmp_inst.condition_op = op;
+        whileNode->cjmp_inst.operand1_index = op1;
+        whileNode->cjmp_inst.operand2_index = op2;
+        whileNode->cjmp_inst.target = falseNode;
+        append_instruction(whileNode);
+        // append_instruction(trueNode)
         parse_body();
+        append_instruction(loopNode);
+        append_instruction(falseNode);
 }
 
+//complete
 void parse_if_stmt()
 {       
         InstructionNode* ifNode = new InstructionNode;
@@ -360,14 +391,64 @@ void parse_switch_stmt()
 
 void parse_for_stmt()
 {
+
+        InstructionNode* forNode = new InstructionNode;
+        forNode->type = CJMP;
+        InstructionNode* loopNode = new InstructionNode;
+        loopNode->type = JMP;
+        loopNode->jmp_inst.target = forNode;
+        InstructionNode* forBreak = new InstructionNode;
+        forBreak->type = NOOP;
+        
+
         expect(FOR);
         expect(LPAREN);
         parse_assign_stmt();
-        parse_condition();
+        int op1 = parse_primary();
+        ConditionalOperatorType op = parse_relop();
+        int op2 = parse_primary();
+        forNode->cjmp_inst.operand1_index = op1;
+        forNode->cjmp_inst.condition_op = op;
+        forNode->cjmp_inst.operand2_index = op2;
+        forNode->cjmp_inst.target = forBreak;
+
+        append_instruction(forNode);
         expect(SEMICOLON);
-        parse_assign_stmt();
+
+        //assignstmt
+        InstructionNode *forAssignNode = new InstructionNode;
+        forAssignNode->type = ASSIGN;
+
+        int i = parseId("i");
+
+        forAssignNode->assign_inst.left_hand_side_index = i;
+        expect(EQUAL);
+        if (isPrimary(lexer.peek(1)) && isOp(lexer.peek(2)))
+        {
+                int op1 = parse_primary();
+                ArithmeticOperatorType op = parse_op();
+                int op2 = parse_primary();
+
+                forAssignNode->assign_inst.op = op;
+                forAssignNode->assign_inst.operand1_index=op1;
+                forAssignNode->assign_inst.operand2_index=op2;
+        }
+        else
+        {
+                int op1 = parse_primary();
+                forAssignNode->assign_inst.op = OPERATOR_NONE;
+                forAssignNode->assign_inst.operand1_index = op1;
+        }
+
+
+        expect(SEMICOLON);
         expect(RPAREN);
         parse_body();
+        append_instruction(forAssignNode);
+        append_instruction(loopNode);
+        append_instruction(forBreak);
+
+
 }
 
 void parse_stmt()

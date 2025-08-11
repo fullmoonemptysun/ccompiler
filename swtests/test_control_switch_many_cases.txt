@@ -1,0 +1,16 @@
+a, b;
+{
+    b = 0;
+    input a;
+    SWITCH a
+    {
+        CASE 1: { b = 1; }
+        CASE 2: { b = 2; }
+        CASE 3: { b = 3; }
+        CASE 4: { b = 4; }
+        CASE 5: { b = 5; }
+        DEFAULT: { b = 99; }
+    }
+    output b;
+}
+4

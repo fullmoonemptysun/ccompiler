@@ -1,0 +1,22 @@
+a, b;
+{
+    b = 99;
+    input a;
+    SWITCH a
+    {
+        CASE 0:
+        {
+            b = 0;
+        }
+        CASE 1:
+        {
+            b = 1;
+        }
+        DEFAULT:
+        {
+            b = 2;
+        }
+    }
+    output b;
+}
+0

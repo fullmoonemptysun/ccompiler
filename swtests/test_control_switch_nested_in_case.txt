@@ -1,0 +1,29 @@
+a, b, c;
+{
+    c = 0;
+    input a;
+    input b;
+    SWITCH a
+    {
+        CASE 1:
+        {
+            SWITCH b
+            {
+                CASE 10:
+                {
+                    c = 110;
+                }
+                CASE 20:
+                {
+                    c = 120;
+                }
+            }
+        }
+        CASE 2:
+        {
+            c = 200;
+        }
+    }
+    output c;
+}
+1 20

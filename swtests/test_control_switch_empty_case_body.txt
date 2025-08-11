@@ -1,0 +1,17 @@
+a, b;
+{
+    b = 100;
+    input a;
+    SWITCH a
+    {
+        CASE 1:
+        {
+        }
+        CASE 2:
+        {
+            b = 20;
+        }
+    }
+    output b;
+}
+1
