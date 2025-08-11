@@ -16,7 +16,10 @@ using namespace std;
 #define DEBUG 1     // 1 => Turn ON debugging, 0 => Turn OFF debugging
 
 
-
+int mem[1000];
+int next_available = 0;
+std::vector<int> inputs;
+int next_input = 0;
 
 
 
