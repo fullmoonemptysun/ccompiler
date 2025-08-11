@@ -104,14 +104,15 @@ int parseNum(string flag)
 {
         int index = -1;
         if (flag == "l")
-        {
+        {       
+                // cout << "B1" << endl;
                 Token t = lexer.peek(1); // grab the NUM
                 inputs.push_back(stoi(t.lexeme));
         }
 
         else if (flag == "i")
         {
-
+                // cout << "B2" << endl;
                 Token t = lexer.peek(1);
                 if (memmapping.find(t.lexeme) == memmapping.end())
                 {
@@ -499,13 +500,18 @@ void parse_stmt_list()
 void parse_body()
 {
         expect(LBRACE);
-        parse_stmt_list();
+        if(!(lexer.peek(1).token_type == RBRACE)){
+                parse_stmt_list();
+        }
+
         expect(RBRACE);
+
 }
 
 void parse_inputs()
-{
-        parse_num_list("l");
+{       if(lexer.peek(1).token_type != END_OF_FILE){
+                parse_num_list("l");
+        }
 }
 
 void parse_program()
@@ -520,7 +526,7 @@ void parse_program()
 // int main(int argc, char const *argv[])
 // {
 //         parse_program();
-
+//         cout << "PARSING COMPLETE" << endl;
 //         // --- TEST PRINT LOOP ---
 //         cout << "\n--- Debug: Memory Mapping ---\n";
 //         for (const auto &entry : memmapping)
